@@ -22,14 +22,26 @@
   label.f{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
   .hint{font-weight:400;color:#777;font-size:12px}
   input[type=text],input[type=email],input[type=tel],input[type=date],textarea{
-    width:100%;padding:9px 10px;border:1px solid #c9c9d0;border-radius:6px;font:inherit;background:#fafafa}
+    width:100%;padding:11px 12px;border:1px solid #c9c9d0;border-radius:8px;font:inherit;font-size:16px;background:#fafafa;min-height:46px}
   input:focus,textarea:focus{outline:2px solid var(--gold);background:#fff}
   textarea{min-height:80px;resize:vertical}
-  .opts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:4px 0}
-  .opts label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .opts{display:flex;flex-wrap:wrap;margin:6px 0}
+  .opts{gap:8px}
+  .opts label{display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fafafa;line-height:1.3}
+  .opts label:has(input:checked){border-color:var(--gold);background:#fbf3de}
+  .opts input{width:20px;height:20px;flex:none;accent-color:var(--gold);margin:0}
+  .opts.col label{width:100%}
   .opts.col{flex-direction:column}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-  @media(max-width:640px){.grid2{grid-template-columns:1fr}section,header{padding:18px}}
+  @media(max-width:640px){
+    .wrap{padding:0 0 40px}
+    header,section{padding:18px 16px;border-radius:0!important;border-left:0;border-right:0}
+    header h1{font-size:22px}
+    header .logo{height:52px}
+    .grid2{grid-template-columns:1fr}
+    .opts:not(.col) label{width:100%}
+    button{width:100%;padding:16px}
+  }
   .req{color:#c0392b}
   button{background:var(--gold);color:#fff;border:0;padding:13px 34px;font-size:16px;font-weight:700;border-radius:8px;cursor:pointer}
   button:disabled{opacity:.6;cursor:wait}
@@ -37,6 +49,10 @@
   #msg.ok{display:block;background:#e6f6ea;color:#1c6b32}
   #msg.err{display:block;background:#fdeaea;color:#a02020}
   .hp{display:none}
+  #thanks{display:none;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:48px 24px;text-align:center}
+  #thanks .tick{width:72px;height:72px;border-radius:50%;background:#e6f6ea;color:#1c8a3a;font-size:40px;line-height:72px;margin:0 auto 16px}
+  #thanks h2{border:0;font-size:24px;color:var(--dark)}
+  #thanks p{color:#555;max-width:440px;margin:8px auto}
 </style>
 </head>
 <body>
@@ -56,12 +72,12 @@
 <section>
   <h2>1. Client &amp; Company Information</h2>
   <label class="f">Company / Organization Name <span class="req">*</span></label>
-  <input type="text" name="Company Name" required>
+  <input type="text" name="Company Name" required autocomplete="organization">
   <label class="f">Primary Contact Name &amp; Designation <span class="req">*</span></label>
   <input type="text" name="Contact Name & Designation" required>
   <div class="grid2">
-    <div><label class="f">Email Address <span class="req">*</span></label><input type="email" name="Client Email" required></div>
-    <div><label class="f">Phone Number <span class="req">*</span></label><input type="tel" name="Phone" required></div>
+    <div><label class="f">Email Address <span class="req">*</span></label><input type="email" name="Client Email" required inputmode="email" autocomplete="email"></div>
+    <div><label class="f">Phone Number <span class="req">*</span></label><input type="tel" name="Phone" required inputmode="tel" autocomplete="tel"></div>
   </div>
   <label class="f">Industry / Sector</label>
   <input type="text" name="Industry">
@@ -216,6 +232,12 @@
   <div id="msg"></div>
 </section>
 </form>
+<div id="thanks">
+  <div class="tick">&#10003;</div>
+  <h2>Thank you! Form submitted</h2>
+  <p>We have received your requirements. Our architecture team will review them and contact you shortly on the email and phone number you provided.</p>
+  <p style="font-size:13px;color:#888">Gold Squirrel Studio &middot; goldsquirrelstudio.com</p>
+</div>
 </div>
 
 <script>
@@ -243,8 +265,9 @@
       await fetch(SCRIPT_URL, {method: 'POST', mode: 'no-cors',
         headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)});
       form.reset();
-      msg.className = 'ok';
-      msg.textContent = 'Thank you! Your requirements have been submitted. Our team will contact you shortly.';
+      form.style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+      window.scrollTo({top: 0, behavior: 'smooth'});
     } catch (err) {
       msg.className = 'err';
       msg.textContent = 'Could not submit: ' + err.message + '. Please try again or email us directly.';
