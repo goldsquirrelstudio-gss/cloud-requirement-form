@@ -1,10 +1,10 @@
 // Google Apps Script: saves each submission to the Sheet and emails you.
-// Bound to a Google Sheet (Extensions > Apps Script).
+const SHEET_ID = '1hZhdBfSe4iSLGsmR4rCaDfBwBmSZxgMiKhkHixyguIk';
 const NOTIFY_EMAIL = Session.getEffectiveUser().getEmail(); // or put a fixed address in quotes
 
 function doPost(e) {
   const data = JSON.parse(e.postData.contents);
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
 
   // Add any new question as a column automatically
   let headers = sheet.getLastColumn()
