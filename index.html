@@ -26,8 +26,8 @@
   input:focus,textarea:focus{outline:2px solid var(--gold);background:#fff}
   textarea{min-height:80px;resize:vertical}
   .opts{display:flex;flex-wrap:wrap;margin:6px 0}
-  .opts{gap:8px}
-  .opts label{display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fafafa;line-height:1.3}
+  .opts{gap:6px}
+  .opts label{display:flex;align-items:center;gap:9px;cursor:pointer;padding:7px 12px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:#fafafa;line-height:1.3}
   .opts label:has(input:checked){border-color:var(--gold);background:#fbf3de}
   .opts input{width:20px;height:20px;flex:none;accent-color:var(--gold);margin:0}
   .opts.col label{width:100%}
@@ -39,7 +39,7 @@
     header h1{font-size:22px}
     header .logo{height:52px}
     .grid2{grid-template-columns:1fr}
-    .opts:not(.col) label{width:100%}
+    .opts:not(.col) label{flex:1 1 auto}
     button{width:100%;padding:16px}
   }
   .req{color:#c0392b}
@@ -49,6 +49,13 @@
   #msg.ok{display:block;background:#e6f6ea;color:#1c6b32}
   #msg.err{display:block;background:#fdeaea;color:#a02020}
   .hp{display:none}
+  details.grp{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+  details.grp summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;min-height:46px}
+  details.grp summary::-webkit-details-marker{display:none}
+  details.grp summary::after{content:"\25BE";margin-left:auto;color:var(--gold);transition:transform .2s}
+  details.grp[open] summary::after{transform:rotate(180deg)}
+  details.grp .opts{padding:0 12px 12px;margin:0}
+  .cnt:not(:empty){background:var(--gold);color:#fff;border-radius:10px;padding:0 8px;font-size:12px;line-height:20px}
   #thanks{display:none;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:48px 24px;text-align:center}
   #thanks .tick{width:72px;height:72px;border-radius:50%;background:#e6f6ea;color:#1c8a3a;font-size:40px;line-height:72px;margin:0 auto 16px}
   #thanks h2{border:0;font-size:24px;color:var(--dark)}
@@ -124,41 +131,29 @@
 <section>
   <h2>4. Required Cloud &amp; DevOps Services</h2>
   <div class="grid2">
-    <div>
-      <h3>Cloud Migration &amp; Setup</h3>
-      <div class="opts col">
+    <details class="grp"><summary>Cloud Migration &amp; Setup <span class="cnt"></span></summary><div class="opts col">
         <label><input type="checkbox" name="Migration & Setup" value="Lift-and-Shift (Rehosting existing servers)"> Lift-and-Shift (Rehosting existing servers)</label>
         <label><input type="checkbox" name="Migration & Setup" value="Application Refactoring / Modernization"> Application Refactoring / Modernization</label>
         <label><input type="checkbox" name="Migration & Setup" value="Database Migration"> Database Migration</label>
         <label><input type="checkbox" name="Migration & Setup" value="New Cloud Architecture Design & Setup"> New Cloud Architecture Design &amp; Setup</label>
-      </div>
-    </div>
-    <div>
-      <h3>Managed Operations &amp; DevOps</h3>
-      <div class="opts col">
+      </div></details>
+    <details class="grp"><summary>Managed Operations &amp; DevOps <span class="cnt"></span></summary><div class="opts col">
         <label><input type="checkbox" name="Managed Ops & DevOps" value="24/7 Infrastructure Monitoring & Incident Response"> 24/7 Infrastructure Monitoring &amp; Incident Response</label>
         <label><input type="checkbox" name="Managed Ops & DevOps" value="CI/CD Pipeline Setup & Automation"> CI/CD Pipeline Setup &amp; Automation</label>
         <label><input type="checkbox" name="Managed Ops & DevOps" value="Containerization & Orchestration (Docker / Kubernetes)"> Containerization &amp; Orchestration (Docker / Kubernetes)</label>
         <label><input type="checkbox" name="Managed Ops & DevOps" value="Cost Optimization & FinOps Management"> Cost Optimization &amp; FinOps Management</label>
-      </div>
-    </div>
-    <div>
-      <h3>Security, Backup &amp; Compliance</h3>
-      <div class="opts col">
+      </div></details>
+    <details class="grp"><summary>Security, Backup &amp; Compliance <span class="cnt"></span></summary><div class="opts col">
         <label><input type="checkbox" name="Security, Backup & Compliance" value="Cloud Security Posture Assessment & Hardening"> Cloud Security Posture Assessment &amp; Hardening</label>
         <label><input type="checkbox" name="Security, Backup & Compliance" value="Identity & Access Management (IAM)"> Identity &amp; Access Management (IAM)</label>
         <label><input type="checkbox" name="Security, Backup & Compliance" value="Automated Backup & Disaster Recovery (DR)"> Automated Backup &amp; Disaster Recovery (DR)</label>
         <label><input type="checkbox" name="Security, Backup & Compliance" value="Compliance Readiness (ISO 27001, SOC 2, HIPAA, GDPR, PCI-DSS)"> Compliance Readiness (ISO 27001, SOC 2, HIPAA, GDPR, PCI-DSS)</label>
-      </div>
-    </div>
-    <div>
-      <h3>Data, AI &amp; Analytics</h3>
-      <div class="opts col">
+      </div></details>
+    <details class="grp"><summary>Data, AI &amp; Analytics <span class="cnt"></span></summary><div class="opts col">
         <label><input type="checkbox" name="Data, AI & Analytics" value="Data Warehousing & Data Lakes"> Data Warehousing &amp; Data Lakes</label>
         <label><input type="checkbox" name="Data, AI & Analytics" value="Business Intelligence & Analytics"> Business Intelligence &amp; Analytics</label>
         <label><input type="checkbox" name="Data, AI & Analytics" value="AI / Machine Learning Model Deployment"> AI / Machine Learning Model Deployment</label>
-      </div>
-    </div>
+      </div></details>
   </div>
 
   <h3 style="margin-top:24px">Dedicated Cloud &amp; DevOps Services Specification <span class="hint">(please list exact services needed)</span></h3>
@@ -244,6 +239,13 @@
   // >>> Paste your Google Apps Script Web App URL here (see apps-script/Code.gs) <<<
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgNhH1oA60IfQ-hcHNW-c0-mu8X-T7n59-gt46Ivkoo2UeK3dGFZHw6-OQ-UMr5dBm/exec";
 
+  // Fold-up groups: open on desktop, closed on phones; show how many are ticked
+  document.querySelectorAll('details.grp').forEach(d => {
+    if (window.matchMedia('(min-width:641px)').matches) d.open = true;
+    const cnt = d.querySelector('.cnt');
+    const upd = () => { const n = d.querySelectorAll('input:checked').length; cnt.textContent = n ? n + ' selected' : ''; };
+    d.addEventListener('change', upd); upd();
+  });
   const form = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('btn');
   form.querySelector('[name="Signature Date"]').valueAsDate = new Date();
 
@@ -265,6 +267,7 @@
       await fetch(SCRIPT_URL, {method: 'POST', mode: 'no-cors',
         headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)});
       form.reset();
+      document.querySelectorAll('details.grp .cnt').forEach(c => c.textContent = '');
       form.style.display = 'none';
       document.getElementById('thanks').style.display = 'block';
       window.scrollTo({top: 0, behavior: 'smooth'});
